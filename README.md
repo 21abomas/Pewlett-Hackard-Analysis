@@ -1,37 +1,35 @@
-<!DOCTYPE html>
-<html>
-<head>
+# Workforce Retirement Analysis (Pewlett-Hackard)
 
-</head>
-<body>
-  <h1>README for Pewlett Hackard Analysis</h1>
-	<h2>Overview of Project</h2>
-	<p>In this project, we aim to determine the number of retiring employees per title and identify employees who are eligible to participate in a mentorship program. This analysis will help prepare the company for the "silver tsunami" as many current employees reach retirement age.</p>
-  <h2>Results</h2>
-<p>BelowThe ERD (Entity Relationship Diagram) is a visual representation of the relationship between the data sources and the structure of the company's employee plan. It was used to aid in the analysis process.</p>
+**Business question:** How many employees will retire soon, in which roles, and who could mentor their replacements?
 
-<img src="https://github.com/21abomas/Pewlett-Hackard-Analysis/blob/main/EmployeeDB.png.png" alt="ERD">
+**Answer:** About **64% of the workforce** is approaching retirement, much of it in senior roles. The company needs a hiring plan for those titles and a mentorship program to pass on their knowledge before they leave.
 
-<h3>Future Job Openings</h3>
-<p>Based on the analysis, it has been discovered that a significant portion of Pewlett Hackard's workforce (64%) is approaching retirement age, with a large number of senior employees among them. This indicates a pressing need to prepare for future job openings. Please see the Unique Titles table below for more information.</p>
+**Tools:** PostgreSQL · pgAdmin · SQL (joins, `DISTINCT ON`, filtering, aggregation) · ERD design
 
-<img src="https://github.com/21abomas/Pewlett-Hackard-Analysis/blob/main/Unique%20Titles.png" alt="ERD">
+## Data model
 
-<h3>List of Mentorship Candidates</h3>
-<p>The following employees meet the criteria to participate in the mentorship program and can be referred to as "senior" employees within the company's staff.</p>
+I designed a 6-table employee database (employees, titles, salaries, departments, department managers, department employees) and mapped the relationships before writing any queries.
 
-<img src="https://github.com/21abomas/Pewlett-Hackard-Analysis/blob/main/Mentorship%20Eligibility.png" alt="ERD">
+![Entity relationship diagram](EmployeeDB.png.png?raw=true)
 
-<h2>Summary</h2>
-<p>Pewlett Hackard is facing a major challenge as 64% of their employees are either approaching retirement or eligible for mentorship programs. This will result in a significant need for new hires in the coming years, especially as many retiring employees hold senior positions. To prepare for this "silver tsunami," the company should focus on the mentorship program to ensure a smooth transition of expertise and knowledge to the next generation of employees.</p>
+## Findings
 
-	
-</head>
-<body>
-	<title>Resources</title>
-	<h1>Resources and Before Start Notes</h1>
-	<p>Data Source: Employee_Database_challenge.sql</p>
-	<p>Data Tools: PostgreSQL, pgAdmin</p>
-	<p>Software: pgAdmin, Python , Visual Studio Code</p>
-</body>
-</html>
+### 1. Retiring employees by title
+I joined employee and title history, kept only each person's current title, and counted retirement-age employees by role.
+
+![Retiring titles](Unique%20Titles.png?raw=true)
+
+### 2. Mentorship candidates
+I filtered current employees by birth year to find people who are eligible to mentor incoming hires.
+
+![Mentorship eligibility](Mentorship%20Eligibility.png?raw=true)
+
+## Recommendation
+- Prioritize hiring plans for the senior titles with the most upcoming retirements.
+- Launch the mentorship program now, while senior staff can still train their replacements.
+- Next step: break retirements down by department to show managers where the gaps hit first.
+
+## Files
+- `schema.sql`: table definitions
+- `queries.sql`: analysis queries
+- `Pewlett-Hackard-Analysis-Folder/`: source data and query outputs
